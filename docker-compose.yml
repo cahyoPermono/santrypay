@@ -1,0 +1,58 @@
+version: '3.8'
+services:
+  # Database
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: santripay
+      POSTGRES_PASSWORD: santripay_secret
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - santri-net
+
+  # Caching & Queue
+  redis:
+    image: redis:alpine
+    networks:
+      - santri-net
+    ports:
+      - "6379:6379"
+
+  # Backend API - Development Mode
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    environment:
+      DATABASE_URL: postgres://postgres:santripay_secret@postgres:5432/santripay
+      REDIS_HOST: redis
+      NODE_ENV: development
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - santri-net
+    command: pnpm run start:dev
+
+  # Frontend Web (React Build served by Nginx) - Development Mode
+  # Commented out until we init the web project
+  # web-admin:
+  #   build: ./web-admin
+  #   ports:
+  #     - "80:80"
+  #   networks:
+  #     - santri-net
+
+networks:
+  santri-net:
+
+volumes:
+  pg_data:

@@ -1,0 +1,59 @@
+# General
+.DS_Store
+.idea/
+.vscode/
+*.log
+tmp/
+
+# Node.js (Backend & Web Admin)
+node_modules/
+dist/
+coverage/
+.env
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# NestJS
+backend/dist/
+
+# Web Admin (Vite)
+web-admin/dist/
+web-admin/build/
+
+# Flutter (Mobile Merchant & Mobile Parent)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+
+# Android
+android/.gradle/
+android/local.properties
+android/captures/
+android/gradlew
+android/gradlew.bat
+android/app/build/
+android/app/libs/
+android/key.properties
+
+# iOS
+ios/.generated/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/app.flx
+ios/Flutter/app.zip
+ios/Flutter/flutter_assets/
+ios/Pods/
+ios/Podfile.lock
+*.mode1v3
+*.mode2v3
+*.moved-aside
+*.pbxuser
+*.perspectivev3
+*.trace
+
+# Docker
+docker-data/
