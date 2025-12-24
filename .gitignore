@@ -7,6 +7,9 @@ tmp/
 
 # Node.js (Backend & Web Admin)
 node_modules/
+**/node_modules/
+.pnpm-store/
+**/.pnpm-store/
 dist/
 coverage/
 .env
