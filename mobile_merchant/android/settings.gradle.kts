@@ -23,3 +23,5 @@ plugins {
 }
 
 include(":app")
+
+rootProject.name = "mobile_merchant_android"

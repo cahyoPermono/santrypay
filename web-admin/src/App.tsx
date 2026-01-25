@@ -4,6 +4,10 @@ import Schools from './pages/Schools';
 import Students from './pages/Students';
 import Pairing from './pages/Pairing';
 import { Transactions } from './pages/Transactions';
+import VisitsPage from './pages/VisitsPage';
+import WithdrawalsPage from './pages/WithdrawalsPage';
+import BillsPage from './pages/BillsPage';
+import ReportsPage from './pages/ReportsPage';
 import { Toaster } from '@/components/ui/sonner';
 
 function Dashboard() {
@@ -25,6 +29,10 @@ function App() {
           <Route path="students" element={<Students />} />
           <Route path="pairing" element={<Pairing />} />
           <Route path="transactions" element={<Transactions />} />
+          <Route path="visits" element={<VisitsPage />} />
+          <Route path="withdrawals" element={<WithdrawalsPage />} />
+          <Route path="bills" element={<BillsPage />} />
+          <Route path="reports" element={<ReportsPage />} />
         </Route>
       </Routes>
       <Toaster />

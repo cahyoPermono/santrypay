@@ -29,6 +29,8 @@ model Student {
   parentPhone String
   cardUid     String?  @unique // UID Kartu NFC (Hex String)
   wallet      Wallet?
+  visits      VisitRequest[]
+  bills       Bill[]
   dailyLimit  Decimal  @default(50000) // Default limit jajan
   isActive    Boolean  @default(true)
   
@@ -43,6 +45,7 @@ model Merchant {
   username  String   @unique
   pin       String   // Hashed
   transactions Transaction[]
+  withdrawals  WithdrawalRequest[]
 }
 
 model Wallet {
@@ -70,10 +73,78 @@ enum TransactionType {
   PURCHASE
   TOPUP
   WITHDRAWAL
+  BILL_PAYMENT
 }
 
 enum TransactionStatus {
   PENDING
   SUCCESS
   FAILED
+}
+
+model VisitRequest {
+  id        String      @id @default(uuid())
+  studentId String
+  student   Student     @relation(fields: [studentId], references: [id])
+  visitDate DateTime
+  status    VisitStatus @default(PENDING)
+  notes     String?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+enum VisitStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+
+
+model WithdrawalRequest {
+  id          String           @id @default(uuid())
+  merchantId  String
+  merchant    Merchant         @relation(fields: [merchantId], references: [id])
+  amount      Decimal          @db.Decimal(12, 2)
+  status      WithdrawalStatus @default(PENDING)
+  bankDetails String?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+enum WithdrawalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Bill {
+  id        String     @id @default(uuid())
+  studentId String
+  student   Student    @relation(fields: [studentId], references: [id])
+  title     String
+  amount    Decimal    @db.Decimal(12, 2)
+  status    BillStatus @default(UNPAID)
+  dueDate   DateTime
+  paidAt    DateTime?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+enum BillStatus {
+  UNPAID
+  PAID
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  studentId String?  // Optional: Link to student if specific (e.g. Purchase, Attendance)
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  
+  // If we want to link related entities
+  type      String? // TRANSACTION, BILL, VISIT, GENERAL
+  referenceId String? 
 }

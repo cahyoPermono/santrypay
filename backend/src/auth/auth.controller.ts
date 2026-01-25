@@ -1,4 +1,5 @@
-import { Body, Controller, Post, UnauthorizedException } from '@nestjs/common';
+import { Body, Controller, Post, Get, UseGuards, Request, UnauthorizedException } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
 import { AuthService } from './auth.service';
 
 @Controller('auth')
@@ -20,5 +21,11 @@ export class AuthController {
       throw new UnauthorizedException('Invalid NIS or Phone Number');
     }
     return this.authService.loginParent(student);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Get('profile')
+  async getProfile(@Request() req: any) {
+    return this.authService.getProfile(req.user.userId);
   }
 }

@@ -1,16 +1,31 @@
-# mobile_merchant
+# SantryPay Merchant App 🏪
 
-A new Flutter project.
+Mobile application for Canteen and Shop owners to accept cashless payments from students.
 
-## Getting Started
+## Features
+- **POS (Point of Sale)**: Input amount and tap student card to charge.
+- **NFC Support**: Reads standard NFC tags.
+- **Dashboard**: View daily revenue and transaction validation.
+- **History**: List of recent transactions.
 
-This project is a starting point for a Flutter application.
+## Tech Stack
+- **Framework**: Flutter
+- **State Management**: Provider / SetState
+- **Networking**: Dio
+- **NFC**: `nfc_manager`
 
-A few resources to get you started if this is your first Flutter project:
+## Setup
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+1. **Prerequisite**: Java 17+ (JDK 20 recommended for latest Gradle).
+   *Note: `gradle.properties` is configured to point to `org.gradle.java.home` if set.*
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+2. **Run**:
+   ```bash
+   flutter pub get
+   flutter run
+   ```
+
+## Login Credentials (Default)
+- **School Code**: `SCH001`
+- **Username**: `kantin_siti`
+- **Password**: `password123`

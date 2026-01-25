@@ -23,3 +23,5 @@ plugins {
 }
 
 include(":app")
+
+rootProject.name = "mobile_parent_android"

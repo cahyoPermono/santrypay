@@ -8,6 +8,11 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { SchoolsModule } from './schools.module';
 import { StudentsModule } from './students.module';
 import { CardsModule } from './cards.module';
+import { VisitsModule } from './visits/visits.module';
+import { WithdrawalsModule } from './withdrawals/withdrawals.module';
+
+import { BillsModule } from './bills/bills.module';
+import { ReportsModule } from './reports/reports.module';
 
 @Module({
   imports: [
@@ -17,9 +22,12 @@ import { CardsModule } from './cards.module';
         port: 6379,
       },
     }),
-    AuthModule, 
-    TransactionsModule, 
-    NotificationsModule, SchoolsModule, StudentsModule, CardsModule
+    AuthModule,
+    TransactionsModule,
+    NotificationsModule, SchoolsModule, StudentsModule, CardsModule, VisitsModule,
+    WithdrawalsModule,
+    BillsModule,
+    ReportsModule
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -28,7 +28,6 @@ services:
       dockerfile: Dockerfile.dev
     volumes:
       - ./backend:/app
-      - /app/node_modules
     environment:
       DATABASE_URL: postgres://postgres:santripay_secret@postgres:5432/santripay
       REDIS_HOST: redis

@@ -59,4 +59,24 @@ class ApiService {
       );
     }
   }
+
+  // Withdrawal Endpoints
+  Future<Response> getWithdrawalBalance() async {
+    return await _dio.get('/withdrawals/balance');
+  }
+
+  Future<Response> requestWithdrawal(int amount, String bankDetails) async {
+    try {
+      return await _dio.post(
+        '/withdrawals',
+        data: {'amount': amount, 'bankDetails': bankDetails},
+      );
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<Response> getWithdrawalHistory() async {
+    return await _dio.get('/withdrawals/my-history');
+  }
 }

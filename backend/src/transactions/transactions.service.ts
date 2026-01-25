@@ -321,4 +321,38 @@ export class TransactionsService {
        return { status: 'SUCCESS' };
     });
   }
+
+  async getStudentHistory(studentId: string) {
+    const wallet = await prisma.wallet.findUnique({
+      where: { studentId },
+    });
+
+    if (!wallet) throw new NotFoundException('Wallet not found');
+
+    const transactions = await prisma.transaction.findMany({
+      where: { walletId: wallet.id },
+      orderBy: { createdAt: 'desc' },
+      take: 20, 
+    });
+
+    const merchantIds = transactions
+      .filter(t => t.type === 'PURCHASE' && t.merchantId)
+      .map(t => t.merchantId!);
+      
+    const merchants = await prisma.merchant.findMany({
+      where: { id: { in: merchantIds } },
+    });
+    const merchantMap = new Map(merchants.map(m => [m.id, m]));
+
+    return transactions.map(t => ({
+      id: t.id,
+      amount: Math.abs(Number(t.amount)),
+      type: t.type,
+      status: t.status,
+      created_at: t.createdAt,
+      reference_id: t.referenceId,
+      merchant_name: t.merchantId ? merchantMap.get(t.merchantId)?.username : null,
+      description: t.type === 'TOPUP' ? 'Top up Balance' : 'Purchase at ' + (merchantMap.get(t.merchantId!)?.username || 'Canteen'),
+    }));
+  }
 }

@@ -46,4 +46,10 @@ export class TransactionsController {
     // Should be admin guarded, but for now open or generic JWT
     return this.transactionsService.approveTopup(req.params.id);
   }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Get('student/history')
+  async getStudentHistory(@Request() req: any) {
+    return this.transactionsService.getStudentHistory(req.user.userId);
+  }
 }

@@ -1,16 +1,29 @@
-# mobile_parent
+# SantryPay Parent App 👨‍👩‍👧‍👦
 
-A new Flutter project.
+Client application for Parents and Students to manage their digital pocket money.
 
-## Getting Started
+## Features
+- **Dashboard**: View current Balance and Student details.
+- **Top Up**: Request balance top-up (generates Pending transaction).
+- **History**: View past purchases and top-ups.
+- **Profile**: Logout and user info.
 
-This project is a starting point for a Flutter application.
+## Tech Stack
+- **Framework**: Flutter
+- **State Management**: GetX (Reactive)
+- **Networking**: Dio
+- **Storage**: Shared Preferences
 
-A few resources to get you started if this is your first Flutter project:
+## Setup
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+1. **Prerequisite**: Java 17+ (JDK 20 recommended).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+2. **Run**:
+   ```bash
+   flutter pub get
+   flutter run
+   ```
+
+## Login Credentials (Default)
+- **NIS (Student ID)**: `12345`
+- **Phone Number**: `081234567890`

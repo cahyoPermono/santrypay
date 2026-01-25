@@ -1,5 +1,5 @@
 import { Link, Outlet } from 'react-router-dom';
-import { Home, School, Users, CreditCard } from 'lucide-react';
+import { Home, School, Users, CreditCard, Calendar, Wallet, Receipt, BarChart } from 'lucide-react';
 
 export function Layout() {
   return (
@@ -29,6 +29,22 @@ export function Layout() {
           <Link to="/transactions" className="flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
             <CreditCard className="mr-3 h-5 w-5" />
             Transactions
+          </Link>
+          <Link to="/visits" className="flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
+            <Calendar className="mr-3 h-5 w-5" />
+            Visits
+          </Link>
+          <Link to="/withdrawals" className="flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
+            <Wallet className="mr-3 h-5 w-5" />
+            Withdrawals
+          </Link>
+          <Link to="/bills" className="flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
+            <Receipt className="mr-3 h-5 w-5" />
+            Bills
+          </Link>
+          <Link to="/reports" className="flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
+            <BarChart className="mr-3 h-5 w-5" />
+            Reports
           </Link>
         </nav>
       </aside>

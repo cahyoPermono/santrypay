@@ -14,27 +14,46 @@ class AuthController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    _checkLoginStatus();
+    checkLoginStatus();
   }
 
-  Future<void> _checkLoginStatus() async {
+  Future<void> checkLoginStatus() async {
     final prefs = await SharedPreferences.getInstance();
     final savedToken = prefs.getString('access_token');
-    final savedName = prefs.getString('student_name');
-    final savedId = prefs.getString('student_id');
-    // Using try-catch for balance safely
-    double savedBalance = 0.0;
-    try {
-      savedBalance = prefs.getDouble('student_balance') ?? 0.0;
-    } catch (_) {}
 
     if (savedToken != null && savedToken.isNotEmpty) {
       token.value = savedToken;
-      studentName.value = savedName ?? 'Student';
-      studentId = savedId;
-      balance.value = savedBalance;
       isAuthenticated.value = true;
       _apiService.setToken(savedToken);
+
+      // Load local data first
+      studentName.value = prefs.getString('student_name') ?? 'Student';
+      studentId = prefs.getString('student_id');
+      try {
+        balance.value = prefs.getDouble('student_balance') ?? 0.0;
+      } catch (_) {}
+
+      // Then fetch fresh data from server
+      await _fetchProfile();
+    }
+  }
+
+  Future<void> _fetchProfile() async {
+    try {
+      final res = await _apiService.getProfile();
+      final data = res.data;
+
+      // Update Observables
+      balance.value = double.tryParse(data['balance'].toString()) ?? 0.0;
+      studentName.value = data['name'];
+
+      // Update Persistence
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setDouble('student_balance', balance.value);
+      await prefs.setString('student_name', studentName.value);
+    } catch (e) {
+      print('Failed to refresh profile: $e');
+      // If 401, maybe logout? For now keep silent or handle gracefully
     }
   }
 

@@ -72,4 +72,38 @@ export class AuthService {
       }
     };
   }
+
+  async getProfile(userId: string) {
+    // Try as student
+    const student = await prisma.student.findUnique({
+      where: { id: userId },
+      include: { wallet: true },
+    });
+
+    if (student) {
+      return {
+        id: student.id,
+        name: student.name,
+        nis: student.nis,
+        schoolId: student.schoolId,
+        balance: student.wallet?.balance || 0,
+        role: 'parent',
+      };
+    }
+
+    // Try as merchant
+    const merchant = await prisma.merchant.findUnique({
+      where: { id: userId },
+    });
+    
+    if (merchant) {
+       return {
+         id: merchant.id,
+         name: merchant.username,
+         role: 'merchant',
+       };
+    }
+    
+    return null;
+  }
 }
