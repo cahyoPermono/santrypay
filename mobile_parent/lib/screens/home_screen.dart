@@ -212,6 +212,96 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  void _showLimitDialog() {
+    final limitController = TextEditingController();
+    showDialog(
+      context: context,
+      builder:
+          (context) => AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            title: const Text('Atur Limit Jajan Harian'),
+            content: TextField(
+              controller: limitController,
+              decoration: InputDecoration(
+                labelText: 'Limit Baru',
+                prefixText: 'Rp ',
+                hintText: 'Contoh: 20000',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              keyboardType: TextInputType.number,
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Batal'),
+              ),
+              ElevatedButton(
+                onPressed: () async {
+                  Navigator.pop(context);
+                  await _processUpdateLimit(
+                    int.tryParse(limitController.text) ?? 0,
+                  );
+                },
+                child: const Text('Simpan'),
+              ),
+            ],
+          ),
+    );
+  }
+
+  Future<void> _processUpdateLimit(int limit) async {
+    if (limit <= 0) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Limit harus lebih dari 0')));
+      return;
+    }
+
+    try {
+      showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => const Center(child: CircularProgressIndicator()),
+      );
+
+      await _api.updateStudent(_auth.studentId!, {'dailyLimit': limit});
+
+      if (!mounted) return;
+      Navigator.pop(context); // Close loading
+
+      showDialog(
+        context: context,
+        builder:
+            (_) => AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              title: const Text('Berhasil'),
+              content: Text(
+                'Limit jajan harian berhasil diubah menjadi ${_currencyFormatter.format(limit)}',
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('OK'),
+                ),
+              ],
+            ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      Navigator.pop(context); // Close loading
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Error updating limit: $e')));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -457,6 +547,30 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         Expanded(
                           child: _buildActionButton(
+                            icon: Icons.receipt_long,
+                            label: 'Tagihan',
+                            color: Colors.orange,
+                            onTap: () {
+                              Get.to(() => const BillsScreen());
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: _buildActionButton(
+                            icon: Icons.savings,
+                            label: 'Limit Jajan',
+                            color: Colors.teal,
+                            onTap: _showLimitDialog,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildActionButton(
                             icon: Icons.family_restroom,
                             label: 'Sambangan',
                             color: Colors.purple,
@@ -466,16 +580,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         const SizedBox(width: 16),
-                        Expanded(
-                          child: _buildActionButton(
-                            icon: Icons.receipt_long,
-                            label: 'Tagihan',
-                            color: Colors.orange,
-                            onTap: () {
-                              Get.to(() => const BillsScreen());
-                            },
-                          ),
-                        ),
+                        const Spacer(),
                       ],
                     ),
                   ],

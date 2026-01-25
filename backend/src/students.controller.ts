@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Put, Param } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param } from '@nestjs/common';
 import { StudentsService } from './students.service';
 
 @Controller('students')
@@ -15,7 +15,7 @@ export class StudentsController {
     return this.studentsService.findAll();
   }
 
-  @Put(':id')
+  @Patch(':id')
   update(@Param('id') id: string, @Body() body: any) {
     return this.studentsService.update(id, body);
   }

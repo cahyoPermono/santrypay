@@ -33,4 +33,15 @@ export class NotificationsService {
           }
       });
   }
+
+  async sendToStudentParent(studentId: string, title: string, message: string) {
+    return prisma.notification.create({
+      data: {
+        studentId,
+        title,
+        message,
+        isRead: false,
+      },
+    });
+  }
 }

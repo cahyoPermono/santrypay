@@ -11,8 +11,10 @@ import { CardsModule } from './cards.module';
 import { VisitsModule } from './visits/visits.module';
 import { WithdrawalsModule } from './withdrawals/withdrawals.module';
 
+
 import { BillsModule } from './bills/bills.module';
 import { ReportsModule } from './reports/reports.module';
+import { AttendanceModule } from './attendance/attendance.module';
 
 @Module({
   imports: [
@@ -27,7 +29,8 @@ import { ReportsModule } from './reports/reports.module';
     NotificationsModule, SchoolsModule, StudentsModule, CardsModule, VisitsModule,
     WithdrawalsModule,
     BillsModule,
-    ReportsModule
+    ReportsModule,
+    AttendanceModule
   ],
   controllers: [AppController],
   providers: [AppService],

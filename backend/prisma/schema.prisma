@@ -31,6 +31,7 @@ model Student {
   wallet      Wallet?
   visits      VisitRequest[]
   bills       Bill[]
+  attendance  Attendance[]
   dailyLimit  Decimal  @default(50000) // Default limit jajan
   isActive    Boolean  @default(true)
   
@@ -147,4 +148,25 @@ model Notification {
   // If we want to link related entities
   type      String? // TRANSACTION, BILL, VISIT, GENERAL
   referenceId String? 
+}
+
+model Attendance {
+  id        String    @id @default(uuid())
+  studentId String
+  student   Student   @relation(fields: [studentId], references: [id])
+  date      DateTime  @db.Date // Store only date part (YYYY-MM-DD)
+  checkIn   DateTime  @default(now())
+  checkOut  DateTime?
+  status    AttendanceStatus @default(PRESENT)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([studentId, date]) // One record per student per day
+}
+
+enum AttendanceStatus {
+  PRESENT
+  LATE
+  PERMIT
+  ALPHA
 }

@@ -108,4 +108,15 @@ class ApiService {
   Future<Response> markNotificationRead(String id) async {
     return await _dio.patch('/notifications/$id/read');
   }
+
+  Future<Response> updateStudent(
+    String studentId,
+    Map<String, dynamic> data,
+  ) async {
+    try {
+      return await _dio.patch('/students/$studentId', data: data);
+    } catch (e) {
+      rethrow;
+    }
+  }
 }
