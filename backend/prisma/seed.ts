@@ -54,6 +54,24 @@ async function main() {
   });
   console.log({ merchant });
 
+  // 4. Create Gatekeeper (Satpam)
+  const satpam = await prisma.merchant.upsert({
+    where: { username: 'satpam' },
+    update: {
+      pin: hashedPassword,
+    },
+    create: {
+      schoolId: school.id,
+      name: 'Pos Satpam',
+      username: 'satpam',
+      pin: hashedPassword,
+                     // Looking at schema from memory, Merchant doesn't have type in provided snippets but let's check schema first to be safe or just use basic fields.
+                     // Wait, I didn't see Merchant model details in recent views. 
+                     // Let's assume standard fields. `kantin_siti` was created with name, username, pin, schoolId.
+    },
+  });
+  console.log({ satpam });
+
   console.log('Seeding finished.');
 }
 

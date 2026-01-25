@@ -8,6 +8,7 @@ import VisitsPage from './pages/VisitsPage';
 import WithdrawalsPage from './pages/WithdrawalsPage';
 import BillsPage from './pages/BillsPage';
 import ReportsPage from './pages/ReportsPage';
+import AttendancePage from './pages/AttendancePage';
 import { Toaster } from '@/components/ui/sonner';
 
 function Dashboard() {
@@ -33,6 +34,7 @@ function App() {
           <Route path="withdrawals" element={<WithdrawalsPage />} />
           <Route path="bills" element={<BillsPage />} />
           <Route path="reports" element={<ReportsPage />} />
+          <Route path="attendance" element={<AttendancePage />} />
         </Route>
       </Routes>
       <Toaster />

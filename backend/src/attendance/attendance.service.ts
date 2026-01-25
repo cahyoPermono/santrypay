@@ -55,8 +55,11 @@ export class AttendanceService {
 
       return { type: 'CHECK_IN', time: now, name: student.name };
     } else {
-      // CHECK OUT (or update check out if already checked out?)
-      // Let's assume it updates checkout time.
+      // CHECK OUT
+      if (existing.checkOut) {
+        throw new BadRequestException(`Ananda ${student.name} sudah check-out hari ini pada ${existing.checkOut.toLocaleTimeString('id-ID')}`);
+      }
+
       const attendance = await prisma.attendance.update({
         where: { id: existing.id },
         data: {
@@ -73,6 +76,27 @@ export class AttendanceService {
 
       return { type: 'CHECK_OUT', time: now, name: student.name };
     }
+  }
+
+  async getSchoolReport(schoolId: string, dateStr?: string) {
+      const date = dateStr ? new Date(dateStr) : new Date();
+      // Normalize to date only
+      const targetDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      
+      return prisma.attendance.findMany({
+          where: {
+              student: {
+                  schoolId: schoolId
+              },
+              date: targetDate
+          },
+          include: {
+              student: {
+                  select: { name: true, nis: true }
+              }
+          },
+          orderBy: { checkIn: 'desc' }
+      });
   }
 
   async getMyAttendance(studentId: string) {

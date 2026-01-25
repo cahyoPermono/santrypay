@@ -1,5 +1,5 @@
 import { Link, Outlet } from 'react-router-dom';
-import { Home, School, Users, CreditCard, Calendar, Wallet, Receipt, BarChart } from 'lucide-react';
+import { Home, School, Users, CreditCard, Calendar, Wallet, Receipt, BarChart, Clock } from 'lucide-react';
 
 export function Layout() {
   return (
@@ -45,6 +45,10 @@ export function Layout() {
           <Link to="/reports" className="flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
             <BarChart className="mr-3 h-5 w-5" />
             Reports
+          </Link>
+          <Link to="/attendance" className="flex items-center px-6 py-3 text-gray-700 hover:bg-gray-100">
+            <Clock className="mr-3 h-5 w-5" />
+            Attendance
           </Link>
         </nav>
       </aside>

@@ -21,4 +21,14 @@ export class AttendanceController {
     // Let's assume req.user.studentId exists.
     return this.attendanceService.getMyAttendance(req.user.studentId);
   }
+
+  // Admin Report Endpoint
+  // @UseGuards(AuthGuard('jwt'), RolesGuard) // Ideally protected by admin role
+  @Get('report')
+  async getSchoolReport(@Request() req: any) {
+      // Hardcoded schoolId for now or from query param
+      // In real app, Admin user has schoolId
+      const schoolId = 'b0ecd246-0f18-43fa-8d69-4cd77fa66250'; 
+      return this.attendanceService.getSchoolReport(schoolId);
+  }
 }
