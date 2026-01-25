@@ -130,3 +130,19 @@ This document describes the complete lifecycle of a transaction within the Santr
 2.  **Export**:
     *   Click **"Export CSV"**.
     *   Download raw transaction data for external analysis.
+
+## 10. Digital Attendance (Absensi)
+**Actors**: Student, Gatekeeper (Satpam), Parent
+**Platforms**: Mobile Gatekeeper (`/mobile_gatekeeper`), Mobile Parent, Web Admin
+
+1.  **Scan Card**:
+    *   Student taps NFC card on **Gatekeeper App**.
+    *   **Result**:
+        *   **Check In**: If first scan of the day.
+        *   **Check Out**: If second scan.
+        *   Gatekeeper screen shows Status (Green/Orange) and Student Name.
+2.  **Notification**:
+    *   Parent receives instant notification: *"Ananda [Nama] telah check-in/out pada [Jam]"*.
+3.  **Reporting**:
+    *   School Admin logs in to **Web Admin** -> "Attendance".
+    *   Views real-time list of students who are present vs went home.
